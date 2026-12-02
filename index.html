@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
+  // Configure Tailwind theme fonts and brand colors
   tailwind.config = {
     darkMode: ['class', '[data-theme="dark"]'],
     theme: {
@@ -98,7 +99,6 @@
     font-family: 'JetBrains Mono', monospace;
   }
 
-  /* Custom UI Surfaces & Borders */
   .app-header {
     background: color-mix(in srgb, var(--bg) 86%, transparent);
     backdrop-filter: blur(14px);
@@ -125,7 +125,6 @@
     box-shadow: 0 20px 44px -14px var(--glow);
   }
 
-  /* Buttons */
   .btn-athletic {
     display: inline-flex;
     align-items: center;
@@ -165,7 +164,6 @@
     border-radius: 6px;
   }
 
-  /* Inputs */
   .input-field {
     width: 100%;
     font: inherit;
@@ -182,7 +180,6 @@
     box-shadow: 0 0 0 3px var(--glow);
   }
 
-  /* Barbell SVG Kinetic Animation */
   @keyframes barbellFloat {
     0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
     50% { transform: translateY(-8px) rotate(1deg); }
@@ -197,7 +194,6 @@
     transition: transform 0.3s ease;
   }
 
-  /* Modals */
   .overlay {
     position: fixed;
     inset: 0;
@@ -234,7 +230,6 @@
   .msg.err { color: var(--err); }
   .msg.ok { color: var(--ok); }
 
-  /* Plan Picker Buttons in Dashboard */
   .plan-pick {
     display: grid;
     gap: 12px;
@@ -261,7 +256,6 @@
     font-weight: 700;
   }
 
-  /* Admin Table */
   .tbl-wrap {
     overflow-x: auto;
     border: 1px solid var(--line);
@@ -302,7 +296,6 @@
     color: var(--ink);
   }
 
-  /* Custom BMI Gauge */
   .bmi-track {
     height: 12px;
     border-radius: 999px;
@@ -372,7 +365,6 @@
 
   <!-- HERO SECTION -->
   <section class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
-    <!-- Subtle Ambient Glow -->
     <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full opacity-20 blur-3xl" style="background: var(--accent);"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -408,7 +400,7 @@
           </div>
         </div>
 
-        <!-- Right Graphic: Upgraded Pro Olympic Barbell SVG -->
+        <!-- Right Graphic: Pro Olympic Barbell SVG -->
         <div class="lg:col-span-5 flex items-center justify-center order-first lg:order-last">
           <div class="relative w-full max-w-md p-6 rounded-2xl panel-card bg-gradient-to-b from-[var(--surface-elevated)] to-[var(--surface)]">
             <div class="flex justify-between items-center mb-4 mono-font text-xs text-[var(--muted)]">
@@ -433,16 +425,13 @@
                   <stop offset="100%" stop-color="#1E3A8A"/>
                 </linearGradient>
               </defs>
-              <!-- Center Knurling Shaft -->
               <rect x="14" y="104" width="392" height="12" rx="3" fill="url(#barSteel)"/>
-              <!-- Knurl Grip Marks -->
               <g opacity="0.45" stroke="#0F172A" stroke-width="1.5">
                 <line x1="145" y1="104" x2="145" y2="116"/><line x1="150" y1="104" x2="150" y2="116"/>
                 <line x1="155" y1="104" x2="155" y2="116"/><line x1="160" y1="104" x2="160" y2="116"/>
                 <line x1="260" y1="104" x2="260" y2="116"/><line x1="265" y1="104" x2="265" y2="116"/>
                 <line x1="270" y1="104" x2="270" y2="116"/><line x1="275" y1="104" x2="275" y2="116"/>
               </g>
-              <!-- Left Collars & Bumper Plates -->
               <rect x="42" y="96" width="12" height="28" rx="2" fill="#334155" stroke="#090B10" stroke-width="2"/>
               <rect x="56" y="26" width="24" height="168" rx="5" fill="url(#voltPlate)" stroke="#090B10" stroke-width="3"/>
               <rect x="64" y="38" width="8" height="144" rx="2" fill="#090B10" opacity="0.18"/>
@@ -450,7 +439,6 @@
               <rect x="106" y="60" width="15" height="100" rx="3" fill="#CBD5E1" stroke="#090B10" stroke-width="2.5"/>
               <rect x="123" y="92" width="10" height="36" rx="2" fill="#475569" stroke="#090B10" stroke-width="2"/>
 
-              <!-- Right Collars & Bumper Plates -->
               <rect x="366" y="96" width="12" height="28" rx="2" fill="#334155" stroke="#090B10" stroke-width="2"/>
               <rect x="340" y="26" width="24" height="168" rx="5" fill="url(#voltPlate)" stroke="#090B10" stroke-width="3"/>
               <rect x="348" y="38" width="8" height="144" rx="2" fill="#090B10" opacity="0.18"/>
@@ -498,7 +486,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-        <!-- Basic Plan -->
         <div class="panel-card panel-card-hover p-7 flex flex-col justify-between">
           <div>
             <div class="flex justify-between items-center">
@@ -528,7 +515,6 @@
           <button class="btn-athletic w-full mt-8" data-open="register" data-plan="Basic">Choose Basic</button>
         </div>
 
-        <!-- Pro Plan (Featured) -->
         <div class="panel-card featured-plan p-7 flex flex-col justify-between relative md:-translate-y-2">
           <div class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] mono-font text-xs font-bold tracking-wider shadow-md">
             MOST POPULAR
@@ -565,7 +551,6 @@
           <button class="btn-athletic btn-primary w-full mt-8" data-open="register" data-plan="Pro">Choose Pro</button>
         </div>
 
-        <!-- Elite Plan -->
         <div class="panel-card panel-card-hover p-7 flex flex-col justify-between">
           <div>
             <div class="flex justify-between items-center">
@@ -608,7 +593,6 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Program 1 -->
         <div class="panel-card panel-card-hover p-6 flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center mb-5">
@@ -621,7 +605,6 @@
           <div class="mt-6 pt-4 border-t border-[var(--line)] mono-font text-xs text-[var(--muted)]">MON / WED / FRI</div>
         </div>
 
-        <!-- Program 2 -->
         <div class="panel-card panel-card-hover p-6 flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center mb-5">
@@ -634,7 +617,6 @@
           <div class="mt-6 pt-4 border-t border-[var(--line)] mono-font text-xs text-[var(--muted)]">TUE / THU / SAT</div>
         </div>
 
-        <!-- Program 3 -->
         <div class="panel-card panel-card-hover p-6 flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center mb-5">
@@ -647,7 +629,6 @@
           <div class="mt-6 pt-4 border-t border-[var(--line)] mono-font text-xs text-[var(--muted)]">DAILY · 7:00 AM</div>
         </div>
 
-        <!-- Program 4 -->
         <div class="panel-card panel-card-hover p-6 flex flex-col justify-between">
           <div>
             <div class="w-11 h-11 rounded-lg bg-[var(--accent)]/15 text-[var(--accent)] flex items-center justify-center mb-5">
@@ -688,7 +669,6 @@
           <button class="btn-athletic btn-primary w-full sm:w-auto px-8" id="bmiBtn">Calculate BMI</button>
         </div>
 
-        <!-- Visual BMI Gauge Card -->
         <div class="lg:col-span-6 p-6 rounded-xl bg-[var(--surface-elevated)] border border-[var(--line)] space-y-5">
           <div class="flex items-center justify-between">
             <span class="mono-font text-xs font-bold uppercase text-[var(--muted)]">DIAGNOSTIC READOUT</span>
@@ -741,7 +721,6 @@
           </div>
         </div>
 
-        <!-- Stylized Architectural Location Card -->
         <div class="lg:col-span-6">
           <div class="panel-card p-6 sm:p-8 bg-gradient-to-br from-[var(--surface-elevated)] to-[var(--surface)] relative overflow-hidden">
             <div class="flex items-center justify-between mb-6">
@@ -751,7 +730,6 @@
               </div>
               <span class="px-3 py-1 rounded-full text-xs mono-font font-bold bg-[var(--accent)] text-[var(--accent-ink)]">FREE PARKING</span>
             </div>
-            <!-- Stylized Map Grid SVG -->
             <svg class="w-full h-44 rounded-lg border border-[var(--line)] bg-[var(--bg)]" viewBox="0 0 400 160" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M0 40H400M0 80H400M0 120H400M80 0V160M160 0V160M240 0V160M320 0V160" stroke="currentColor" stroke-opacity="0.1"/>
               <path d="M20 130 Q 140 110, 200 80 T 380 30" stroke="var(--accent)" stroke-width="4" stroke-dasharray="6 4"/>
@@ -770,7 +748,6 @@
 <!-- ==================== MEMBER DASHBOARD ==================== -->
 <div id="dash" class="py-12 sm:py-16" style="display:none">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
-    <!-- Top Header -->
     <div class="panel-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
         <div class="inline-flex items-center gap-2 mono-font text-xs font-bold px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 mb-3">
@@ -785,7 +762,6 @@
       </div>
     </div>
 
-    <!-- Bento Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div class="lg:col-span-8 panel-card p-6 sm:p-8">
         <div class="flex items-center justify-between mb-2">
@@ -807,6 +783,54 @@
         </div>
       </div>
     </div>
+
+    <!-- Workout & Diet Trackers Bento Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Workout Tracker Card -->
+      <div class="lg:col-span-6 panel-card p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="mono-font text-xs font-bold uppercase tracking-wider text-[var(--accent)]">TRAINING LOG</span>
+            <h3 class="display-font text-3xl font-extrabold mt-0.5">Workout Tracker</h3>
+          </div>
+          <span id="wCountBadge" class="mono-font text-xs font-bold px-2.5 py-1 rounded bg-[var(--surface-elevated)] border border-[var(--line)]">0 SESSIONS</span>
+        </div>
+
+        <form id="workoutForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3" novalidate>
+          <input id="wExercise" type="text" placeholder="Exercise (e.g. Bench Press)" class="input-field sm:col-span-5 text-sm" required>
+          <input id="wSetsReps" type="text" placeholder="Sets x Reps / Wt (e.g. 4x8 @ 60kg)" class="input-field sm:col-span-4 text-sm" required>
+          <button type="submit" class="btn-athletic btn-primary btn-sm sm:col-span-3">Log Set</button>
+        </form>
+
+        <div id="wErr" class="msg err"></div>
+        <div id="workoutList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Diet & Calorie / Protein Tracker Card -->
+      <div class="lg:col-span-6 panel-card p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="mono-font text-xs font-bold uppercase tracking-wider text-[var(--accent)]">NUTRITION LOG</span>
+            <h3 class="display-font text-3xl font-extrabold mt-0.5">Diet Tracker</h3>
+          </div>
+          <div class="text-right mono-font text-xs">
+            <span id="dCalTotal" class="font-bold text-[var(--accent)]">0 KCAL</span>
+            <span class="text-[var(--muted)]"> · </span>
+            <span id="dProTotal" class="font-bold text-emerald-400">0G PROTEIN</span>
+          </div>
+        </div>
+
+        <form id="dietForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3" novalidate>
+          <input id="dMeal" type="text" placeholder="Meal (e.g. Chicken / Paneer Bowl)" class="input-field sm:col-span-5 text-sm" required>
+          <input id="dCal" type="number" min="1" max="5000" placeholder="Kcal" class="input-field sm:col-span-2 text-sm mono-font" required>
+          <input id="dPro" type="number" min="0" max="300" placeholder="Prot (g)" class="input-field sm:col-span-2 text-sm mono-font" required>
+          <button type="submit" class="btn-athletic btn-primary btn-sm sm:col-span-3">Add Meal</button>
+        </form>
+
+        <div id="dErr" class="msg err"></div>
+        <div id="dietList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -817,7 +841,7 @@
       <div>
         <span class="mono-font text-xs font-bold uppercase tracking-widest text-[var(--accent)]">SYSTEM CONSOLE</span>
         <h1 class="display-font text-5xl sm:text-6xl font-black mt-1">Admin Panel</h1>
-        <p class="text-[var(--muted)] text-sm sm:text-base mt-1">Members persisted in this browser’s <code class="mono-font text-xs px-1.5 py-0.5 rounded bg-[var(--surface-elevated)]">localStorage</code></p>
+        <p class="text-[var(--muted)] text-sm sm:text-base mt-1">Members synced across devices via cloud &amp; browser storage</p>
       </div>
       <div class="sm:text-right">
         <div class="display-font text-5xl font-black text-[var(--accent)]" id="aCount">0</div>
@@ -825,10 +849,13 @@
       </div>
     </div>
 
-    <!-- Search Filter Bar -->
     <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
       <input id="adminSearch" type="search" placeholder="Filter members by name, email, phone, or plan..." class="input-field max-w-md text-sm">
-      <span class="mono-font text-xs text-[var(--muted)]">KEY: ip_users</span>
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span id="serverStatus" class="mono-font text-xs text-[var(--muted)]">MODE: CLOUD SYNC</span>
+        <button id="exportCsvBtn" type="button" class="btn-athletic btn-sm text-xs">Export CSV</button>
+        <button id="refreshCloudBtn" type="button" class="btn-athletic btn-primary btn-sm text-xs">Refresh Cloud</button>
+      </div>
     </div>
 
     <div class="tbl-wrap">
@@ -850,7 +877,7 @@
     <p id="aEmpty" class="text-[var(--muted)] text-sm"></p>
 
     <div class="panel-card p-6 space-y-3">
-      <h3 class="display-font text-2xl font-extrabold">Raw localStorage Data (ip_users)</h3>
+      <h3 class="display-font text-2xl font-extrabold">Raw Member Data (ip_users)</h3>
       <pre id="aRaw" class="json-box"></pre>
     </div>
   </div>
@@ -866,7 +893,6 @@
 </footer>
 
 <!-- ==================== MODALS ==================== -->
-<!-- Login Modal -->
 <div class="overlay" id="loginBox" role="dialog" aria-modal="true" aria-labelledby="lt">
   <div class="modal-box">
     <div class="flex items-center justify-between mb-4">
@@ -885,7 +911,6 @@
   </div>
 </div>
 
-<!-- Register Modal -->
 <div class="overlay" id="regBox" role="dialog" aria-modal="true" aria-labelledby="rt">
   <div class="modal-box">
     <div class="flex items-center justify-between mb-4">
@@ -914,7 +939,6 @@
   </div>
 </div>
 
-<!-- Admin Login Modal -->
 <div class="overlay" id="adminBox" role="dialog" aria-modal="true" aria-labelledby="at">
   <div class="modal-box">
     <div class="flex items-center justify-between mb-4">
@@ -929,7 +953,6 @@
   </div>
 </div>
 
-<!-- Custom Confirmation Modal (Replaces native confirm() cleanly) -->
 <div class="overlay" id="confirmBox" role="dialog" aria-modal="true" aria-labelledby="ct">
   <div class="modal-box max-w-sm">
     <h3 id="ct" class="display-font text-3xl font-black">Confirm Deletion</h3>
@@ -942,14 +965,18 @@
 </div>
 
 <script>
+// DOM helper and membership plan definitions
 const $ = id => document.getElementById(id);
+const CLOUD_BIN_ID = '6b0fc6ca75de94618d3cc8a4';
+const CLOUD_API_KEY = '$2a$10$u38.p16dsBuO0eAMgvB86e5mJX3gTY8k4U8BAh77tD14vsH4YLBIS';
+
 const PLANS = {
   Basic: { price: '₹799', note: 'Gym floor, 6am – 5pm' },
   Pro: { price: '₹1,499', note: 'Open 6am – 10pm, group classes' },
   Elite: { price: '₹2,999', note: 'Personal trainer and diet plan' }
 };
 
-// ---- theme switcher ----
+// Light / Dark theme toggle logic
 (function initTheme() {
   const root = document.documentElement;
   function syncIcons() {
@@ -965,26 +992,88 @@ const PLANS = {
   });
 })();
 
-// ---- storage helpers (localStorage keeps data in this browser) ----
-// If the browser blocks localStorage (some previews and viewers do), data is kept in memory so the site still works.
+// Storage + Cloud Bin sync helpers
 let blocked = false;
 const MEM = {};
-function sget(k) { try { return localStorage.getItem(k); } catch (e) { blocked = true; return MEM[k] === undefined ? null : MEM[k]; } }
-function sset(k, v) { MEM[k] = v; try { localStorage.setItem(k, v); } catch (e) { blocked = true; } }
-function sdel(k) { delete MEM[k]; try { localStorage.removeItem(k); } catch (e) { blocked = true; } }
-function getUsers() { try { return JSON.parse(sget('ip_users') || '[]'); } catch (e) { return []; } }
-function saveUsers(u) { sset('ip_users', JSON.stringify(u)); }
+function sget(k) {
+  try {
+    return localStorage.getItem(k);
+  } catch (e) {
+    blocked = true;
+    return MEM[k] === undefined ? null : MEM[k];
+  }
+}
+function sset(k, v) {
+  MEM[k] = v;
+  try {
+    localStorage.setItem(k, v);
+  } catch (e) {
+    blocked = true;
+  }
+}
+function sdel(k) {
+  delete MEM[k];
+  try {
+    localStorage.removeItem(k);
+  } catch (e) {
+    blocked = true;
+  }
+}
+function getUsers() {
+  try {
+    return JSON.parse(sget('ip_users') || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+async function saveUsers(u) {
+  sset('ip_users', JSON.stringify(u));
+  if (!CLOUD_BIN_ID || !CLOUD_API_KEY) return;
+  try {
+    if ($('serverStatus')) $('serverStatus').textContent = 'MODE: SYNCING...';
+    const res = await fetch('https://api.jsonbin.io/v3/b/' + encodeURIComponent(CLOUD_BIN_ID), {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Master-Key': CLOUD_API_KEY
+      },
+      body: JSON.stringify({ users: u })
+    });
+    if ($('serverStatus')) {
+      $('serverStatus').textContent = res.ok ? 'MODE: CLOUD SYNCED' : 'MODE: LOCAL CACHE';
+    }
+  } catch (e) {
+    if ($('serverStatus')) $('serverStatus').textContent = 'MODE: LOCAL CACHE';
+  }
+}
+async function syncFromCloud() {
+  if (!CLOUD_BIN_ID || !CLOUD_API_KEY) return;
+  try {
+    const res = await fetch('https://api.jsonbin.io/v3/b/' + encodeURIComponent(CLOUD_BIN_ID) + '/latest', {
+      headers: { 'X-Master-Key': CLOUD_API_KEY },
+      cache: 'no-store'
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.record && Array.isArray(data.record.users)) {
+      sset('ip_users', JSON.stringify(data.record.users));
+      if ($('serverStatus')) $('serverStatus').textContent = 'MODE: CLOUD SYNCED';
+      render();
+    }
+  } catch (e) {
+    if ($('serverStatus')) $('serverStatus').textContent = 'MODE: LOCAL CACHE';
+  }
+}
 function getSession() { return sget('ip_session'); }
 function setSession(email) { email ? sset('ip_session', email) : sdel('ip_session'); }
 
-// simple hash so passwords are not saved as plain text
 function hash(s) {
   let h = 5381;
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
   return 'h' + h.toString(16) + s.length;
 }
 
-// ---- modals ----
+// Modal helpers
 function openBox(which, preselectPlan) {
   closeBoxes();
   if (which === 'register' && preselectPlan && PLANS[preselectPlan]) {
@@ -1018,8 +1107,8 @@ function say(id, text, ok) {
   m.className = 'msg ' + (ok ? 'ok' : 'err');
 }
 
-// ---- register ----
-$('regForm').addEventListener('submit', e => {
+// Registration handler
+$('regForm').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('rName').value.trim(),
         email = $('rEmail').value.trim().toLowerCase(),
@@ -1035,12 +1124,12 @@ $('regForm').addEventListener('submit', e => {
   const users = getUsers();
   if (users.some(u => u.email === email)) return say('rMsg', 'This email is already registered. Log in instead.');
   users.push({ name, email, phone, plan, pass: hash(p1), joined: new Date().toISOString() });
-  saveUsers(users);
+  await saveUsers(users);
   say('rMsg', 'Account created. Logging you in…', true);
   setTimeout(() => { setSession(email); e.target.reset(); closeBoxes(); render(); }, 700);
 });
 
-// ---- login ----
+// Login handler
 $('loginForm').addEventListener('submit', e => {
   e.preventDefault();
   const email = $('lEmail').value.trim().toLowerCase(),
@@ -1055,7 +1144,7 @@ $('loginForm').addEventListener('submit', e => {
   render();
 });
 
-// ---- logout / dashboard ----
+// Logout & dashboard renderer
 $('logout').onclick = () => { setSession(null); isAdmin = false; render(); window.scrollTo(0, 0); };
 $('goDash').onclick = () => { window.scrollTo(0, 0); };
 
@@ -1082,17 +1171,168 @@ function render() {
     const b = document.createElement('button');
     b.className = k === u.plan ? 'active' : '';
     b.innerHTML = '<div class="display-font text-2xl font-extrabold">' + k + '</div><div class="mono-font text-xs mt-1">' + PLANS[k].price + ' /month</div>';
-    b.onclick = () => {
+    b.onclick = async () => {
       const all = getUsers();
       all.find(x => x.email === u.email).plan = k;
-      saveUsers(all);
+      await saveUsers(all);
       render();
     };
     $('planPick').appendChild(b);
   });
+  renderTrackers(u);
 }
 
-// ---- admin ----
+/**
+ * Renders the logged-in member's saved workout sessions and daily diet entries.
+ */
+function renderTrackers(user) {
+  const workouts = Array.isArray(user.workouts) ? user.workouts : [];
+  const meals = Array.isArray(user.meals) ? user.meals : [];
+
+  $('wCountBadge').textContent = workouts.length + (workouts.length === 1 ? ' SESSION' : ' SESSIONS');
+  const wBox = $('workoutList');
+  wBox.innerHTML = '';
+  if (!workouts.length) {
+    wBox.innerHTML = '<div class="text-xs text-[var(--muted)] py-3">No workouts logged yet. Add your first lift above.</div>';
+  } else {
+    workouts.forEach((w, idx) => {
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between gap-3 p-3 rounded-lg bg-[var(--surface-elevated)] border border-[var(--line)] text-sm';
+      row.innerHTML = `
+        <div>
+          <div class="font-bold">${escapeHtml(w.exercise)}</div>
+          <div class="mono-font text-xs text-[var(--muted)]">${escapeHtml(w.detail)} · ${escapeHtml(w.date)}</div>
+        </div>
+        <button type="button" class="btn-athletic btn-sm text-xs hover:border-red-500 hover:text-red-400" data-del-workout="${idx}">Remove</button>
+      `;
+      wBox.appendChild(row);
+    });
+  }
+
+  let totalCal = 0;
+  let totalPro = 0;
+  meals.forEach(m => {
+    totalCal += Number(m.calories) || 0;
+    totalPro += Number(m.protein) || 0;
+  });
+  $('dCalTotal').textContent = totalCal.toLocaleString('en-IN') + ' KCAL';
+  $('dProTotal').textContent = totalPro + 'G PROTEIN';
+
+  const dBox = $('dietList');
+  dBox.innerHTML = '';
+  if (!meals.length) {
+    dBox.innerHTML = '<div class="text-xs text-[var(--muted)] py-3">No meals logged yet. Track your calories and protein above.</div>';
+  } else {
+    meals.forEach((m, idx) => {
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between gap-3 p-3 rounded-lg bg-[var(--surface-elevated)] border border-[var(--line)] text-sm';
+      row.innerHTML = `
+        <div>
+          <div class="font-bold">${escapeHtml(m.meal)}</div>
+          <div class="mono-font text-xs text-[var(--muted)]">${m.calories} kcal · ${m.protein}g protein · ${escapeHtml(m.date)}</div>
+        </div>
+        <button type="button" class="btn-athletic btn-sm text-xs hover:border-red-500 hover:text-red-400" data-del-meal="${idx}">Remove</button>
+      `;
+      dBox.appendChild(row);
+    });
+  }
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Workout tracker form submit & item removal
+$('workoutForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('wErr').textContent = '';
+  const exercise = $('wExercise').value.trim();
+  const detail = $('wSetsReps').value.trim();
+  if (!exercise || !detail) {
+    $('wErr').textContent = 'Enter both an exercise name and sets/reps/weight.';
+    return;
+  }
+  const email = getSession();
+  const users = getUsers();
+  const target = users.find(x => x.email === email);
+  if (!target) return;
+  if (!Array.isArray(target.workouts)) target.workouts = [];
+  target.workouts.unshift({
+    exercise,
+    detail,
+    date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+  });
+  await saveUsers(users);
+  e.target.reset();
+  render();
+});
+
+$('workoutList').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-del-workout]');
+  if (!btn) return;
+  const idx = Number(btn.dataset.delWorkout);
+  const email = getSession();
+  const users = getUsers();
+  const target = users.find(x => x.email === email);
+  if (!target || !Array.isArray(target.workouts)) return;
+  target.workouts.splice(idx, 1);
+  await saveUsers(users);
+  render();
+});
+
+// Diet tracker form submit & item removal
+$('dietForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('dErr').textContent = '';
+  const meal = $('dMeal').value.trim();
+  const calories = parseInt($('dCal').value, 10);
+  const protein = parseInt($('dPro').value, 10);
+  if (!meal) {
+    $('dErr').textContent = 'Enter a meal name.';
+    return;
+  }
+  if (!(calories > 0)) {
+    $('dErr').textContent = 'Enter valid calories (kcal).';
+    return;
+  }
+  if (isNaN(protein) || protein < 0) {
+    $('dErr').textContent = 'Enter protein in grams (0 or more).';
+    return;
+  }
+  const email = getSession();
+  const users = getUsers();
+  const target = users.find(x => x.email === email);
+  if (!target) return;
+  if (!Array.isArray(target.meals)) target.meals = [];
+  target.meals.unshift({
+    meal,
+    calories,
+    protein,
+    date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+  });
+  await saveUsers(users);
+  e.target.reset();
+  render();
+});
+
+$('dietList').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-del-meal]');
+  if (!btn) return;
+  const idx = Number(btn.dataset.delMeal);
+  const email = getSession();
+  const users = getUsers();
+  const target = users.find(x => x.email === email);
+  if (!target || !Array.isArray(target.meals)) return;
+  target.meals.splice(idx, 1);
+  await saveUsers(users);
+  render();
+});
+
+// Admin console logic
 const ADMIN_PASSWORD = 'admin123';
 let isAdmin = false;
 let pendingDeleteEmail = null;
@@ -1109,14 +1349,79 @@ $('adminForm').addEventListener('submit', e => {
   e.target.reset();
   closeBoxes();
   render();
+  syncFromCloud();
   window.scrollTo(0, 0);
 });
 
 $('adminSearch').addEventListener('input', () => renderAdmin());
+if ($('refreshCloudBtn')) $('refreshCloudBtn').addEventListener('click', () => syncFromCloud());
 
-$('cYes').addEventListener('click', () => {
+/**
+ * Helper to escape individual CSV cell values safely (handles commas, quotes, and newlines)
+ * and prevent spreadsheet formula injection (=, +, -, @).
+ */
+function csvCell(val) {
+  let str = String(val ?? '');
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = "'" + str;
+  }
+  return '"' + str.replace(/"/g, '""') + '"';
+}
+
+/**
+ * Exports filtered (or all) registered members in the Admin panel to a downloadable .csv file.
+ */
+function exportMembersCsv() {
+  const allUsers = getUsers();
+  const query = ($('adminSearch').value || '').trim().toLowerCase();
+  const users = query
+    ? allUsers.filter(u =>
+        u.name.toLowerCase().includes(query) ||
+        u.email.toLowerCase().includes(query) ||
+        u.phone.includes(query) ||
+        u.plan.toLowerCase().includes(query)
+      )
+    : allUsers;
+
+  if (!users.length) {
+    $('aEmpty').textContent = 'No members available to export.';
+    return;
+  }
+
+  const headers = ['Index', 'Name', 'Email', 'Phone', 'Plan', 'Monthly Price', 'Joined Date'];
+  const rows = users.map((u, idx) => [
+    idx + 1,
+    u.name,
+    u.email,
+    u.phone,
+    u.plan,
+    PLANS[u.plan] ? PLANS[u.plan].price : '',
+    new Date(u.joined).toLocaleDateString('en-IN')
+  ]);
+
+  const csvContent = '\uFEFF' + [headers, ...rows]
+    .map(row => row.map(csvCell).join(','))
+    .join('\r\n');
+
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  const stamp = new Date().toISOString().slice(0, 10);
+  link.href = url;
+  link.download = `ironpulse-members-${stamp}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+if ($('exportCsvBtn')) {
+  $('exportCsvBtn').addEventListener('click', exportMembersCsv);
+}
+
+$('cYes').addEventListener('click', async () => {
   if (!pendingDeleteEmail) return;
-  saveUsers(getUsers().filter(x => x.email !== pendingDeleteEmail));
+  await saveUsers(getUsers().filter(x => x.email !== pendingDeleteEmail));
   if (getSession() === pendingDeleteEmail) setSession(null);
   pendingDeleteEmail = null;
   closeBoxes();
@@ -1170,7 +1475,7 @@ function renderAdmin() {
   $('aRaw').textContent = JSON.stringify(allUsers, null, 2);
 }
 
-// ---- BMI ----
+// BMI calculator logic
 $('bmiBtn').onclick = () => {
   const w = parseFloat($('bw').value),
         h = parseFloat($('bh').value) / 100,
@@ -1188,12 +1493,12 @@ $('bmiBtn').onclick = () => {
   o.textContent = 'Your BMI is ' + b.toFixed(1) + ' (' + c + ').';
   badge.textContent = c.toUpperCase();
 
-  // Map BMI (14 to 36) onto 5%..95% gauge track
   const pct = Math.min(95, Math.max(5, ((b - 14) / (36 - 14)) * 100));
   needle.style.left = pct.toFixed(1) + '%';
 };
 
 render();
+syncFromCloud();
 </script>
 </body>
 </html>
